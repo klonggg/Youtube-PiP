@@ -1,0 +1,50 @@
+{
+  "name": "youtube-pip-electron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small Electron YouTube picture-in-picture player.",
+  "author": "Long KC",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && electron .",
+    "build": "vite build",
+    "package": "npm run build && electron-builder --dir",
+    "dist": "npm run dist:zip",
+    "dist:zip": "npm run build && electron-builder --mac zip",
+    "dist:dmg": "npm run build && electron-builder --mac dmg",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:parser": "node scripts/check-youtube-parser.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.0.0",
+    "electron": "^36.0.0",
+    "electron-builder": "^26.8.1",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.longkc.youtube-pip-electron",
+    "productName": "YouTube PiP",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "zip"
+      ]
+    }
+  }
+}

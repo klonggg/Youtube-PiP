@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #f7f4ef;
+  background: #181a1f;
+}
+
+button,
+input,
+iframe {
+  -webkit-app-region: no-drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: #f7f4ef;
+  cursor: pointer;
+  background: #2d6cdf;
+  border: 0;
+  transition:
+    background-color 120ms ease,
+    opacity 120ms ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button:hover:not(:disabled) {
+  background: #3d7df0;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #8fb8ff;
+  outline-offset: 2px;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111317;
+}
+
+.starter-view {
+  display: grid;
+  align-content: center;
+  min-height: 0;
+  gap: 12px;
+  padding: 16px;
+  background:
+    linear-gradient(160deg, rgb(45 108 223 / 18%), transparent 46%),
+    #111317;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.input-panel {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.input-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.input-copy h1,
+.input-copy p {
+  margin: 0;
+}
+
+.input-copy h1 {
+  color: #f5f7fb;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.input-copy p {
+  color: #9ca7b6;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.url-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.url-form input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  color: #f5f7fb;
+  background: #0b0d10;
+  border: 1px solid #3b4654;
+  border-radius: 8px;
+  outline: none;
+}
+
+.url-form input:focus {
+  border-color: #6da2ff;
+}
+
+.url-form button,
+.player-toolbar button {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+
+.error-text {
+  margin: 0;
+  color: #ffb4a8;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+@media (max-width: 380px), (max-height: 220px) {
+  .starter-view {
+    padding: 12px;
+  }
+
+  .input-panel {
+    gap: 8px;
+  }
+
+  .input-copy h1 {
+    font-size: 20px;
+  }
+
+  .input-copy p {
+    font-size: 12px;
+  }
+
+  .url-form {
+    grid-template-columns: 1fr;
+  }
+
+  .url-form input,
+  .url-form button {
+    height: 32px;
+  }
+}
+
+.player-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.player-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.player-back-button {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #ffffff;
+  background: rgb(0 0 0 / 82%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transition:
+    background-color 140ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.player-back-button.is-dimmed {
+  opacity: 0.18;
+}
+
+.player-back-button:hover,
+.player-back-button:focus-visible {
+  background: rgb(18 22 28 / 92%);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.player-frame > p:not(.player-error) {
+  place-self: center;
+  margin: 0;
+  color: #b7b0a6;
+  font-size: 13px;
+}
+
+.player-iframe {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  min-width: 0;
+  min-height: 0;
+  background: #000;
+  border: 0;
+}
+
+.player-error {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 6px 8px;
+  background: rgb(16 18 22 / 90%);
+  border: 1px solid #7c2d2d;
+  border-radius: 6px;
+}
+
+.player-warning {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  margin: 0;
+  padding: 6px 8px;
+  color: #ffe1a6;
+  font-size: 12px;
+  line-height: 1.25;
+  background: rgb(16 18 22 / 88%);
+  border: 1px solid #80611f;
+  border-radius: 6px;
+}
